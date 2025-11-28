@@ -1,0 +1,368 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+body {
+  margin: 0;
+}
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background: radial-gradient(circle at top, #1f2937, #020617);
+  color: #e5e7eb;
+}
+
+.login-container {
+  margin-top: 10vh;
+  background: #020617;
+  padding: 2rem 2.5rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.8);
+  width: 360px;
+}
+
+.login-container h1 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.login-form label {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.75rem;
+  border: 1px solid #334155;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+.login-form button {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 999px;
+  border: none;
+  background: #6366f1;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.login-form button:hover {
+  background: #4f46e5;
+}
+
+.hint {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+/* Layout principal */
+
+.chat-layout {
+  margin: 2rem;
+  background: #020617;
+  border-radius: 1.5rem;
+  display: flex;
+  min-height: 80vh;
+  width: min(1100px, 100vw - 2rem);
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.9);
+}
+
+/* Sidebar */
+
+.sidebar {
+  width: 280px;
+  background: #020617;
+  border-right: 1px solid #111827;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f97316, #ec4899);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+  font-size: 1.1rem;
+}
+
+.avatar-circle.small {
+  width: 32px;
+  height: 32px;
+  font-size: 0.9rem;
+}
+
+.sidebar-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+}
+
+.sidebar-username {
+  font-weight: 600;
+}
+
+.new-chat-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.new-chat-form input {
+  flex: 1;
+  padding: 0.4rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid #111827;
+  background: #020617;
+  color: #e5e7eb;
+  font-size: 0.85rem;
+}
+
+.new-chat-form button {
+  border-radius: 999px;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  background: #22c55e;
+  font-size: 0.85rem;
+  color: #022c22;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.new-chat-form button:hover {
+  background: #16a34a;
+}
+
+.sidebar-section-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.3rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.contact-item:hover {
+  background: #020617;
+  border: 1px solid #111827;
+}
+
+.contact-empty {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* Chat window */
+
+.chat-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at top, #020617, #020617);
+}
+
+.chat-window.empty {
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state {
+  text-align: center;
+  max-width: 360px;
+  color: #9ca3af;
+}
+
+.empty-state h2 {
+  color: #e5e7eb;
+}
+
+/* Header da conversa */
+
+.conversation-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #111827;
+  background: #020617;
+}
+
+.contact-name {
+  font-weight: 600;
+}
+
+.contact-status {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* Mensagens */
+
+.messages-container {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.message-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 70%;
+}
+
+.message-row.own {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.message-row.other {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.message-bubble {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.9rem;
+  font-size: 0.9rem;
+  position: relative;
+}
+
+.message-bubble.own {
+  background: #4f46e5;
+  color: white;
+  border-bottom-right-radius: 0.1rem;
+}
+
+.message-bubble.other {
+  background: #020617;
+  border: 1px solid #111827;
+  color: #e5e7eb;
+  border-bottom-left-radius: 0.1rem;
+}
+
+.bubble-author {
+  font-size: 0.7rem;
+  color: #9ca3af;
+  margin-bottom: 0.1rem;
+}
+
+.bubble-text {
+  white-space: pre-wrap;
+}
+
+.bubble-meta {
+  font-size: 0.7rem;
+  color: #cbd5f5;
+  text-align: right;
+  margin-top: 0.2rem;
+}
+
+/* Input */
+
+.message-input-form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #111827;
+  background: #020617;
+}
+
+.message-input-form input {
+  flex: 1;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid #111827;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+.message-input-form button {
+  border-radius: 999px;
+  border: none;
+  padding: 0.5rem 1rem;
+  background: #6366f1;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.message-input-form button:hover {
+  background: #4f46e5;
+}
+
+/* Responsivo */
+
+@media (max-width: 768px) {
+  .chat-layout {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .sidebar {
+    display: none; /* se quiser, depois fazemos sidebar colapsável */
+  }
+}
+.user-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sidebar-username {
+  font-weight: bold;
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid red;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  color:white
+}
